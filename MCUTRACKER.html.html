@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man & MCU Watchlist</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f9f8;
+    --surface: #ffffff;
+    --surface2: #f2f1ef;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1a1a;
+    --text3: #999;
+    --green: #1D9E75;
+    --green-bg: #e1f5ee;
+    --red: #E24B4A;
+    --red-bg: #fcebeb;
+    --blue-bg: #e6f1fb;
+    --blue-text: #0c447c;
+    --amber-bg: #faeeda;
+    --amber-text: #633806;
+    --purple-bg: #eeedfe;
+    --purple-text: #3c3489;
+    --teal-bg: #dcf5ec;
+    --teal-text: #085041;
+    --radius: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --surface: #242424;
+      --surface2: #2e2e2e;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.18);
+      --text: #f0f0ee;
+      --text3: #666;
+      --green: #5DCAA5;
+      --green-bg: #04342c;
+      --red: #f09595;
+      --red-bg: #501313;
+      --blue-bg: #042c53;
+      --blue-text: #b5d4f4;
+      --amber-bg: #412402;
+      --amber-text: #fac775;
+      --purple-bg: #26215c;
+      --purple-text: #cecbf6;
+      --teal-bg: #04342c;
+      --teal-text: #9fe1cb;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: var(--text3); margin-bottom: 1.5rem; }
+
+  /* tabs */
+  .tabs { display: flex; gap: 2px; margin-bottom: 1.5rem; border-bottom: 0.5px solid var(--border); }
+  .tab {
+    font-size: 13px; padding: 8px 16px; border: none; background: none;
+    color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent;
+    margin-bottom: -1px; transition: color 0.12s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+  .stat {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 12px; text-align: center;
+  }
+  .stat-val { font-size: 22px; font-weight: 500; }
+  .stat-val.g { color: var(--green); }
+  .stat-val.r { color: var(--red); }
+  .stat-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* progress */
+  .prog-wrap { height: 4px; background: var(--surface2); border-radius: 4px; margin-bottom: 1.25rem; overflow: hidden; }
+  .prog-bar  { height: 4px; background: var(--green); border-radius: 4px; transition: width 0.3s; }
+
+  /* next bar */
+  .next-bar {
+    background: var(--blue-bg); color: var(--blue-text);
+    border: 0.5px solid var(--border); border-radius: var(--radius);
+    padding: 10px 14px; font-size: 13px; margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.25rem; font-size: 12px; color: var(--text3); align-items: center; }
+  .leg { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .badge {
+    font-size: 10px; padding: 1px 7px; border-radius: 10px; font-weight: 500;
+    line-height: 1.6;
+  }
+  .b-raimi  { background: var(--amber-bg);  color: var(--amber-text); }
+  .b-tasm   { background: var(--purple-bg); color: var(--purple-text); }
+  .b-verse  { background: var(--teal-bg);   color: var(--teal-text); }
+  .b-mcu    { background: var(--blue-bg);   color: var(--blue-text); }
+
+  /* section headers */
+  .sec-hdr {
+    font-size: 11px; font-weight: 500; color: var(--text3);
+    text-transform: uppercase; letter-spacing: 0.07em;
+    margin: 1.75rem 0 0.4rem; padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* movie rows */
+  .row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: var(--radius);
+    border: 0.5px solid transparent;
+    transition: background 0.12s;
+  }
+  .row:hover { background: var(--surface); border-color: var(--border); }
+  .row.watched { opacity: 0.6; }
+  .row.skipped .title { text-decoration: line-through; color: var(--text3); }
+
+  .num { font-size: 11px; color: var(--text3); min-width: 22px; text-align: right; flex-shrink: 0; }
+  .info { flex: 1; min-width: 0; }
+  .title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; gap: 8px; align-items: center; margin-top: 2px; flex-wrap: wrap; }
+  .date { font-size: 11px; color: var(--text3); }
+  .tag {
+    font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: 500;
+  }
+  .tag-tv       { background: var(--amber-bg);  color: var(--amber-text); }
+  .tag-upcoming { background: var(--blue-bg);   color: var(--blue-text); }
+  .tag-animated { background: var(--teal-bg);   color: var(--teal-text); }
+
+  /* action buttons — explicit pointer-events and z-index */
+  .btns { display: flex; gap: 6px; flex-shrink: 0; position: relative; z-index: 2; }
+  .btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 0.5px solid var(--border2); background: transparent;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text3); pointer-events: all;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .btn:hover   { background: var(--surface2); }
+  .btn:active  { transform: scale(0.92); }
+  .btn.on-check { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+  .btn.on-skip  { color: var(--red);   border-color: var(--red);   background: var(--red-bg); }
+
+  /* footer */
+  .footer { margin-top: 2rem; text-align: center; }
+  .save-note { font-size: 11px; color: var(--text3); display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .saved-flash { font-size: 11px; color: var(--green); margin-top: 4px; opacity: 0; transition: opacity 0.3s; }
+  .saved-flash.show { opacity: 1; }
+  .reset {
+    margin-top: 10px; font-size: 12px; color: var(--text3); background: none;
+    border: 0.5px solid var(--border2); border-radius: var(--radius);
+    padding: 6px 14px; cursor: pointer; transition: color 0.12s, border-color 0.12s;
+  }
+  .reset:hover { color: var(--red); border-color: var(--red); }
+
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .title { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Spider-Man &amp; MCU watchlist</h1>
+  <p class="subtitle">Track every film before Spider-Man: Brand New Day &amp; Avengers: Doomsday</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="all">All films</button>
+    <button class="tab" data-tab="spidey">Spider-Man universe</button>
+    <button class="tab" data-tab="mcu">MCU only</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val g" id="sv-w">0</div><div class="stat-lbl">watched</div></div>
+    <div class="stat"><div class="stat-val r" id="sv-s">0</div><div class="stat-lbl">skipped</div></div>
+    <div class="stat"><div class="stat-val"   id="sv-r">0</div><div class="stat-lbl">remaining</div></div>
+    <div class="stat"><div class="stat-val"   id="sv-p">0%</div><div class="stat-lbl">complete</div></div>
+  </div>
+
+  <div class="prog-wrap"><div class="prog-bar" id="prog" style="width:0"></div></div>
+  <div class="next-bar"><i class="ti ti-player-play" aria-hidden="true"></i><span id="next-txt">—</span></div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>watched</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--red)"></div>skipped</div>
+    <div class="leg"><span class="badge b-raimi">RAIMI</span>Sam Raimi trilogy</div>
+    <div class="leg"><span class="badge b-tasm">TASM</span>Amazing Spider-Man</div>
+    <div class="leg"><span class="badge b-verse">VERSE</span>Spider-Verse</div>
+    <div class="leg"><span class="badge b-mcu">MCU</span>Marvel Cinematic Universe</div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="footer">
+    <div class="save-note"><i class="ti ti-device-floppy" aria-hidden="true"></i> progress saves automatically</div>
+    <div class="saved-flash" id="flash">saved</div>
+    <button class="reset" id="reset-btn">reset all progress</button>
+  </div>
+</div>
+
+<script>
+const KEY = 'mcu-wl-v3';
+
+const SECTIONS = [
+  { label:'Sam Raimi trilogy',            badge:'raimi', cls:'b-raimi', group:'spidey', movies:[
+    { id:'r1', num:'R1', title:'Spider-Man',        date:'May 3, 2002' },
+    { id:'r2', num:'R2', title:'Spider-Man 2',      date:'Jun 30, 2004' },
+    { id:'r3', num:'R3', title:'Spider-Man 3',      date:'May 4, 2007' },
+  ]},
+  { label:'The Amazing Spider-Man',       badge:'tasm',  cls:'b-tasm',  group:'spidey', movies:[
+    { id:'a1', num:'A1', title:'The Amazing Spider-Man',   date:'Jul 3, 2012' },
+    { id:'a2', num:'A2', title:'The Amazing Spider-Man 2', date:'May 2, 2014' },
+  ]},
+  { label:'Spider-Verse',                 badge:'verse', cls:'b-verse', group:'spidey', movies:[
+    { id:'v1', num:'V1', title:'Spider-Man: Into the Spider-Verse',   date:'Dec 14, 2018', tag:'animated' },
+    { id:'v2', num:'V2', title:'Spider-Man: Across the Spider-Verse', date:'Jun 2, 2023',  tag:'animated' },
+    { id:'v3', num:'V3', title:'Spider-Man: Beyond the Spider-Verse', date:'TBA',          tag:'animated' },
+  ]},
+  { label:'Phase 1 — The Infinity Saga',  badge:'mcu',   cls:'b-mcu',   group:'mcu', movies:[
+    { id:1,  num:1,  title:'Iron Man',                            date:'May 2, 2008' },
+    { id:2,  num:2,  title:'The Incredible Hulk',                 date:'Jun 13, 2008' },
+    { id:3,  num:3,  title:'Iron Man 2',                          date:'May 7, 2010' },
+    { id:4,  num:4,  title:'Thor',                                date:'May 6, 2011' },
+    { id:5,  num:5,  title:'Captain America: The First Avenger',  date:'Jul 22, 2011' },
+    { id:6,  num:6,  title:'The Avengers',                        date:'May 4, 2012' },
+  ]},
+  { label:'Phase 2 — The Infinity Saga',  badge:'mcu',   cls:'b-mcu',   group:'mcu', movies:[
+    { id:7,  num:7,  title:'Iron Man 3',                          date:'May 3, 2013' },
+    { id:8,  num:8,  title:'Thor: The Dark World',                date:'Nov 8, 2013' },
+    { id:9,  num:9,  title:'Captain America: The Winter Soldier', date:'Apr 4, 2014' },
+    { id:10, num:10, title:'Guardians of the Galaxy',             date:'Aug 1, 2014' },
+    { id:11, num:11, title:'Avengers: Age of Ultron',             date:'May 1, 2015' },
+    { id:12, num:12, title:'Ant-Man',                             date:'Jul 17, 2015' },
+  ]},
+  { label:'Phase 3 — The Infinity Saga',  badge:'mcu',   cls:'b-mcu',   group:'mcu', movies:[
+    { id:13, num:13, title:'Captain America: Civil War',                   date:'May 6, 2016' },
+    { id:14, num:14, title:'Doctor Strange',                               date:'Nov 4, 2016' },
+    { id:15, num:15, title:'Guardians of the Galaxy Vol. 2',               date:'May 5, 2017' },
+    { id:16, num:16, title:'Spider-Man: Homecoming',                       date:'Jul 7, 2017' },
+    { id:17, num:17, title:'Thor: Ragnarok',                               date:'Nov 3, 2017' },
+    { id:18, num:18, title:'Black Panther',                                date:'Feb 16, 2018' },
+    { id:19, num:19, title:'Avengers: Infinity War',                       date:'Apr 27, 2018' },
+    { id:20, num:20, title:'Ant-Man and the Wasp',                         date:'Jul 6, 2018' },
+    { id:21, num:21, title:'Captain Marvel',                               date:'Mar 8, 2019' },
+    { id:22, num:22, title:'Avengers: Endgame',                            date:'Apr 26, 2019' },
+    { id:23, num:23, title:'Spider-Man: Far From Home',                    date:'Jul 2, 2019' },
+  ]},
+  { label:'Phase 4 — The Multiverse Saga', badge:'mcu',  cls:'b-mcu',   group:'mcu', movies:[
+    { id:24, num:24, title:'Black Widow',                                          date:'Jul 9, 2021' },
+    { id:25, num:25, title:'Loki — Season 1',                                      date:'Jun 9, 2021',  tag:'tv' },
+    { id:26, num:26, title:'Shang-Chi and the Legend of the Ten Rings',            date:'Sep 3, 2021' },
+    { id:27, num:27, title:'Eternals',                                             date:'Nov 5, 2021' },
+    { id:28, num:28, title:'Spider-Man: No Way Home',                              date:'Dec 17, 2021' },
+    { id:29, num:29, title:'Loki — Season 2',                                      date:'Oct 6, 2023',  tag:'tv' },
+    { id:30, num:30, title:'Doctor Strange in the Multiverse of Madness',          date:'May 6, 2022' },
+    { id:31, num:31, title:'Thor: Love and Thunder',                               date:'Jul 8, 2022' },
+    { id:32, num:32, title:'Black Panther: Wakanda Forever',                       date:'Nov 11, 2022' },
+  ]},
+  { label:'Phase 5 — The Multiverse Saga', badge:'mcu',  cls:'b-mcu',   group:'mcu', movies:[
+    { id:33, num:33, title:'Ant-Man and the Wasp: Quantumania',    date:'Feb 17, 2023' },
+    { id:34, num:34, title:'Guardians of the Galaxy Vol. 3',       date:'May 5, 2023' },
+    { id:35, num:35, title:'The Marvels',                          date:'Nov 10, 2023' },
+    { id:36, num:36, title:'Captain America: Brave New World',     date:'Feb 14, 2025' },
+    { id:37, num:37, title:'Thunderbolts*',                        date:'May 2, 2025' },
+  ]},
+  { label:'Phase 6 — The Multiverse Saga', badge:'mcu',  cls:'b-mcu',   group:'mcu', movies:[
+    { id:38, num:38, title:'The Fantastic Four: First Steps', date:'Jul 25, 2025' },
+    { id:39, num:39, title:'Spider-Man: Brand New Day',       date:'Jul 31, 2026', tag:'upcoming' },
+    { id:40, num:40, title:'Avengers: Doomsday',              date:'Dec 18, 2026', tag:'upcoming' },
+  ]},
+];
+
+let state = {};
+let tab = 'all';
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    state = raw ? JSON.parse(raw) : {1:'watched',2:'watched',3:'watched',4:'watched',5:'watched',6:'watched',7:'watched',8:'skipped',9:'watched'};
+  } catch(e) { state = {}; }
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+  const f = document.getElementById('flash');
+  f.classList.add('show');
+  clearTimeout(f._t);
+  f._t = setTimeout(() => f.classList.remove('show'), 1200);
+}
+
+function visible() {
+  if (tab === 'spidey') return SECTIONS.filter(s => s.group === 'spidey');
+  if (tab === 'mcu')    return SECTIONS.filter(s => s.group === 'mcu');
+  return SECTIONS;
+}
+
+function render() {
+  const secs = visible();
+  const movies = secs.flatMap(s => s.movies);
+  const total = movies.length;
+  let w = 0, sk = 0;
+  movies.forEach(m => { if(state[m.id]==='watched') w++; else if(state[m.id]==='skipped') sk++; });
+  const rem = total - w - sk;
+  const pct = total ? Math.round(w/total*100) : 0;
+
+  document.getElementById('sv-w').textContent = w;
+  document.getElementById('sv-s').textContent = sk;
+  document.getElementById('sv-r').textContent = rem;
+  document.getElementById('sv-p').textContent = pct + '%';
+  document.getElementById('prog').style.width = pct + '%';
+
+  const next = movies.find(m => !state[m.id]);
+  document.getElementById('next-txt').textContent = next
+    ? 'Next up: ' + next.title + ' (' + next.date + ')'
+    : 'All done! Great job.';
+
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  secs.forEach(sec => {
+    const hdr = document.createElement('div');
+    hdr.className = 'sec-hdr';
+    hdr.innerHTML = sec.label + ' <span class="badge ' + sec.cls + '">' + sec.badge.toUpperCase() + '</span>';
+    list.appendChild(hdr);
+
+    sec.movies.forEach(m => {
+      const s = state[m.id] || 'none';
+      const row = document.createElement('div');
+      row.className = 'row' + (s==='watched' ? ' watched' : '') + (s==='skipped' ? ' skipped' : '');
+
+      const tagMap = { tv:'<span class="tag tag-tv">TV series</span>', upcoming:'<span class="tag tag-upcoming">upcoming</span>', animated:'<span class="tag tag-animated">animated</span>' };
+      const tagHtml = m.tag ? (tagMap[m.tag] || '') : '';
+
+      row.innerHTML =
+        '<span class="num">' + m.num + '</span>' +
+        '<div class="info">' +
+          '<div class="title">' + m.title + '</div>' +
+          '<div class="meta"><span class="date">' + m.date + '</span>' + tagHtml + '</div>' +
+        '</div>' +
+        '<div class="btns">' +
+          '<button class="btn' + (s==='watched' ? ' on-check' : '') + '" data-id="' + m.id + '" data-action="watched" type="button" aria-label="mark watched"><i class="ti ti-check" aria-hidden="true"></i></button>' +
+          '<button class="btn' + (s==='skipped' ? ' on-skip'  : '') + '" data-id="' + m.id + '" data-action="skipped" type="button" aria-label="mark skipped"><i class="ti ti-x"     aria-hidden="true"></i></button>' +
+        '</div>';
+
+      list.appendChild(row);
+    });
+  });
+}
+
+document.getElementById('list').addEventListener('click', function(e) {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const parsedId = isNaN(id) ? id : Number(id);
+  const action = btn.dataset.action;
+  if (state[parsedId] === action) delete state[parsedId];
+  else state[parsedId] = action;
+  save();
+  render();
+});
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    tab = t.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+    render();
+  });
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (confirm('Reset all progress?')) { state = {}; save(); render(); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
